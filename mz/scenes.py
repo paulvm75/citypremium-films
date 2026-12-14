@@ -288,7 +288,7 @@ m9 = f'''<!-- m9 departure -->
       <g id="jt9" style="display:none"><g transform="scale(2.2)"><use href="#jetT" x="-60" y="-60" width="120" height="120"/></g>
         <circle id="dr9" cx="66" cy="-13" r="9" fill="none" stroke="#F4F2ED" stroke-width="2" opacity="0"/></g>
       <g id="cr9" style="display:none"><g transform="scale(.9)"><use href="#carT" x="-60" y="-26" width="120" height="52"/></g></g>
-      {days('9', 800)}</g>
+      <g style="display:none">{days('9', 800)}</g></g>
     <mask id="fmR9" maskUnits="userSpaceOnUse" x="-1100" y="-200" width="2340" height="1600"><rect x="-1100" y="-200" width="2340" height="1600" fill="url(#fmgR)"/></mask>
     <g id="rg9" opacity="0"><g mask="url(#fmR9)"><foreignObject x="-1100" y="-200" width="2340" height="1600"><canvas xmlns="http://www.w3.org/1999/xhtml" id="rib9" width="2574" height="1760" style="width:2340px;height:1600px;display:block"></canvas></foreignObject></g>
       </g>

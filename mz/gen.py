@@ -133,6 +133,12 @@ rep('mu.currentTime=Math.min(T,(mu.duration||75)-.1);mu.play()', 'mu.currentTime
 # v8: jet footage layer between the world and the text (mz/gv.js p9)
 rep('<div class="dim" id="dim"></div>', '<div class="dim" id="dim"></div><div id="gvL"><img id="gvLa" alt=""><img id="gvLb" alt=""><video id="gvLv" muted playsinline preload="auto"><source src="gv/v/p9c.webm" type="video/webm"><source src="gv/v/p9c.mp4" type="video/mp4"></video><i id="gvLg"></i></div>')
 rep('.dim{position:absolute;inset:0;', '#gvL{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#0E1226}#gvL img,#gvL video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 50%}#gvLb{opacity:0}#gvLg{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,18,38,.78) 0%,rgba(14,18,38,.42) 34%,rgba(14,18,38,0) 62%)}.dim{position:absolute;inset:0;')
+# v8: the car leaves before the camera and drives at an even pace (it zipped across with expo.inOut)
+rep("keys.slice(1).forEach((k,i)=>{const t=SA(k)-.15;tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.3,ease:'expo.inOut'", "keys.slice(1).forEach((k,i)=>{const t=(k==='m2'?SA(k)+.2:SA(k)-.15)-.12;tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.5,ease:'power2.inOut'")
+# scene moves: gentler ease over 1.5 s (peak speed about half of the old 1.3 s expo), so the car stays in frame
+rep("duration:(o.d||1.3)*.5,ease:'power2.in'},{v:0,duration:(o.d||1.3)*.5", "duration:(o.d||1.5)*.5,ease:'power2.in'},{v:0,duration:(o.d||1.5)*.5")
+rep("const d=o.d||1.3,z=o.z||1,", "const d=o.d||1.5,z=o.z||1,")
+rep("duration:d,ease:o.ease||'expo.inOut'},t);tl.to(cam,{keyframes:[{z:z*(o.dip||.78)", "duration:d,ease:o.ease||'power2.inOut'},t);tl.to(cam,{keyframes:[{z:z*(o.dip||.78)")
 # v8: premium top-down saloon with speed trails (mz/car/car.py)
 exec(open('/home/claude/mz/car/car.py').read().split("if __name__")[0])
 _a = s.index('<symbol id="carT"'); _b = s.index('</symbol>', _a) + 9
