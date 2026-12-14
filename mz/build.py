@@ -18,7 +18,7 @@ F = {'VO': 'vo_mz', 'MUSIC': 'music_mz', 'LOGO': 'logo_c', 'SWISH': 'swish_c', '
 for k, f in F.items():
     s = s.replace(f'__{k}__', enc(open(os.path.join(A, f + '.mp3'), 'rb').read(), 'audio/mpeg'))
 g = os.path.join(CP, 'fonts', 'gsap', 'dist')
-B = '<script>' + open(os.path.join(d, 'mz3d.bundle.js')).read() + '</script>'
+B = '<script>' + open(os.path.join(d, 'mz3d.bundle.js')).read() + '</script>' + '<script>' + open(os.path.join(d, 'gv.js')).read() + '</script>'
 inline = B + '<script>' + open(os.path.join(g, 'gsap.min.js')).read() + '</script><script>' + open(os.path.join(g, 'MotionPathPlugin.min.js')).read() + '</script>'
 cdn = B + '<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>'
 open(os.path.join(d, 'mz-render.html'), 'w').write(s.replace('__GSAP__', inline))

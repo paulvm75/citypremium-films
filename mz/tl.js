@@ -63,7 +63,6 @@
    tl.fromTo('#ok5',{opacity:0,scale:.3,svgOrigin:'820 350'},{opacity:1,scale:1,svgOrigin:'820 350',duration:.5,ease:'back.out(2.6)'},C('four')+.05)}
   // M6 the gallery: lights in sequence (frame.js moves the camera and the couple)
   tl.fromTo('#amb6',{opacity:0},{opacity:.9,duration:2.4,ease:'power1.inOut',immediateRender:false},C('museum')-.35);
-  tl.to('#cpl6',{opacity:1,duration:.5},C('just')-.55);
   tl.set('#lab6',{opacity:0},0);
   tl.fromTo('#lab6',{opacity:0,y:24,scale:.96,svgOrigin:'500 776'},{opacity:1,y:0,scale:1,svgOrigin:'500 776',duration:.8,ease:'expo.out',immediateRender:false},C('never#2')-.4);
   // M7 behind the scenes: the card turns to the team side; quantities in blue, times in silver

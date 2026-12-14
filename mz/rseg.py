@@ -8,6 +8,6 @@ async def main():
     ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','medium',f'seg_{mode}.mp4'],stdin=subprocess.PIPE)
     el=await pg.query_selector('#film')
     for i in range(f0,f1):
-      await pg.evaluate(f'renderAt({i/FPS})'); ff.stdin.write(await el.screenshot(type='jpeg',quality=92))
+      await pg.evaluate(f'renderAt({i/FPS})');await pg.evaluate('window.GSEEK?GSEEK():0'); ff.stdin.write(await el.screenshot(type='jpeg',quality=92))
     ff.stdin.close(); ff.wait(); await b.close()
 asyncio.run(main())

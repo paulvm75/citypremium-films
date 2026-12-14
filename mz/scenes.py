@@ -214,6 +214,7 @@ m6 = f'''<!-- m6 the gallery -->
       <g id="bw6"><rect class="bwr" fill="#2C2D35"/><g id="bwl" opacity="0"><rect class="bwr2" fill="#4A4C55"/><ellipse class="bwp" fill="url(#pool6)"/><rect class="bwf" fill="#E9E5DA"/><rect class="bwc" fill="url(#cpA6)"/><circle class="bwo" fill="#EDE8DC"/></g></g>
       {paint}
       {couple}
+      <image id="gv6a" x="110" y="150" width="780" height="720" preserveAspectRatio="xMidYMid slice"/><image id="gv6b" x="110" y="150" width="780" height="720" preserveAspectRatio="xMidYMid slice" opacity="0"/>
     </g>
     <g id="lab6"><rect x="330" y="720" width="340" height="112" rx="12" fill="url(#ivG)"/>
       <text x="500" y="774" text-anchor="middle" font-size="40" font-weight="600" letter-spacing="-.5" fill="{INK}">Not for sale</text>
@@ -278,12 +279,15 @@ m9 = f'''<!-- m9 departure -->
         <rect x="70" y="600" width="860" height="96" fill="#1B1F33"/>
         <path d="M70 648 H930" stroke="rgba(244,242,237,.35)" stroke-width="3" stroke-dasharray="30 26"/>
         {''.join(f'<circle cx="{x}" cy="604" r="3.5" fill="#F4F2ED" opacity=".75"/><circle cx="{x}" cy="692" r="3.5" fill="#F4F2ED" opacity=".75"/>' for x in range(100, 930, 60))}
+        <clipPath id="apc9"><rect x="70" y="420" width="860" height="300" rx="28"/></clipPath>
+        <g clip-path="url(#apc9)"><image id="gv9a" x="70" y="420" width="860" height="300" preserveAspectRatio="xMidYMid slice"/><image id="gv9b" x="70" y="420" width="860" height="300" preserveAspectRatio="xMidYMid slice" opacity="0"/></g>
+        <rect x="71" y="421" width="858" height="298" rx="27" fill="none" stroke="rgba(201,205,216,.22)" stroke-width="2"/>
         <path id="cp9" d="M110 445 C280 445 450 445 640 445" fill="none"/>
         <path id="jp9" d="M500 540 C620 540 690 590 750 625 C810 648 900 648 1300 648" fill="none"/><path id="jq9" d="M510 550 C630 550 700 600 760 635 C820 658 910 658 1310 658" fill="none"/></g>
-      <g id="js9"><g transform="scale(2.2)"><use href="#jetT" x="-60" y="-60" width="120" height="120" opacity=".35" style="filter:blur(2px)"/></g></g>
-      <g id="jt9"><g transform="scale(2.2)"><use href="#jetT" x="-60" y="-60" width="120" height="120"/></g>
+      <g id="js9" style="display:none"><g transform="scale(2.2)"><use href="#jetT" x="-60" y="-60" width="120" height="120" opacity=".35" style="filter:blur(2px)"/></g></g>
+      <g id="jt9" style="display:none"><g transform="scale(2.2)"><use href="#jetT" x="-60" y="-60" width="120" height="120"/></g>
         <circle id="dr9" cx="66" cy="-13" r="9" fill="none" stroke="#F4F2ED" stroke-width="2" opacity="0"/></g>
-      <g id="cr9"><g transform="scale(.9)"><use href="#carT" x="-60" y="-26" width="120" height="52"/></g></g>
+      <g id="cr9" style="display:none"><g transform="scale(.9)"><use href="#carT" x="-60" y="-26" width="120" height="52"/></g></g>
       {days('9', 800)}</g>
     <mask id="fmR9" maskUnits="userSpaceOnUse" x="-1100" y="-200" width="2340" height="1600"><rect x="-1100" y="-200" width="2340" height="1600" fill="url(#fmgR)"/></mask>
     <g id="rg9" opacity="0"><g mask="url(#fmR9)"><foreignObject x="-1100" y="-200" width="2340" height="1600"><canvas xmlns="http://www.w3.org/1999/xhtml" id="rib9" width="2574" height="1760" style="width:2340px;height:1600px;display:block"></canvas></foreignObject></g>

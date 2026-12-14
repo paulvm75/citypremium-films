@@ -48,7 +48,7 @@ function m6frame(t){const S=SA('m6')-.4,E=C('sale')+1.6,CZ=6.6*sio((t-S)/(E-S)),
   const zc=Math.min(CZ+2.5,11.4),zr=zc-CZ,s=F/zr,g=$('#cpl6');g.setAttribute('transform',`translate(${VX} ${(VY+F/zr).toFixed(2)}) scale(${s.toFixed(3)})`);
   const ph=zc*1.25,an=Math.sin(ph*Math.PI*2)*12,bn=Math.sin(ph*Math.PI*2+.6)*8;
   [['.lg6a',an,-.19,-.5],['.lg6b',-an,-.12,-.5],['.lg6c',bn,.14,-.84],['.lg6d',-bn,.255,-.84]].forEach(([q,ang,x,y])=>{const e=g.querySelector(q);if(e)e.setAttribute('transform',`rotate(${ang.toFixed(2)} ${x} ${y})`)})}
-function frameM(t){fxF(t);
+function frameM(t){fxF(t);if(window.GVF)GVF(t);
   if(t>SA('m6')-1.6&&t<SA('m7')+1.4)m6frame(t);
   if(!window.MZ3D)return;
   if(t>SA('m2')-1.6&&t<SA('m3')+1.4){drawRib('a',t,0,sio((t-(C('brand#2')-.1))/1.4));placeTag('2','a',t);cutFx(t);
