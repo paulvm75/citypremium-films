@@ -280,7 +280,7 @@ m9 = f'''<!-- m9 departure -->
         <path d="M70 648 H930" stroke="rgba(244,242,237,.35)" stroke-width="3" stroke-dasharray="30 26"/>
         {''.join(f'<circle cx="{x}" cy="604" r="3.5" fill="#F4F2ED" opacity=".75"/><circle cx="{x}" cy="692" r="3.5" fill="#F4F2ED" opacity=".75"/>' for x in range(100, 930, 60))}
         <clipPath id="apc9"><rect x="70" y="420" width="860" height="300" rx="28"/></clipPath>
-        <g clip-path="url(#apc9)"><image id="gv9a" x="70" y="420" width="860" height="300" preserveAspectRatio="xMidYMid slice"/><image id="gv9b" x="70" y="420" width="860" height="300" preserveAspectRatio="xMidYMid slice" opacity="0"/></g>
+        <rect id="ap9r" x="70" y="420" width="860" height="300" rx="28" fill="#0E1226"/>
         <rect x="71" y="421" width="858" height="298" rx="27" fill="none" stroke="rgba(201,205,216,.22)" stroke-width="2"/>
         <path id="cp9" d="M110 445 C280 445 450 445 640 445" fill="none"/>
         <path id="jp9" d="M500 540 C620 540 690 590 750 625 C810 648 900 648 1300 648" fill="none"/><path id="jq9" d="M510 550 C630 550 700 600 760 635 C820 658 910 658 1310 658" fill="none"/></g>

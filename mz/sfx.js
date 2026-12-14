@@ -15,7 +15,7 @@ add('flick',SA('m4')+.1,.22);['coffee','prefer','wait'].forEach(w=>add('click',C
 for(let i=0;i<8;i++)add('click',C('guests#1')-.45+i*.12,.06);add('click',C('time')-.1,.14);
 add('whoosh',C('coordinated')-.5,.2);add('car',C('four')-.35,.22);add('click',C('four')+.05,.2);
 // m6 gallery lights
-{const L0=C('museum')-.35;for(let r=0;r<12;r+=2)add('light',L0+r*.15,.178);add('light',L0+12*.15+.1,.243);add('click',C('never#2')-.4,.12)}
+{add('light',C('museum')-.2,.15);add('click',C('never#2')-.4,.12)}
 // m7 team
 add('flick',C('look')-.25,.24);TQ().forEach(t=>add('click',t,.07));
 // m8 travel

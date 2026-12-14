@@ -3,6 +3,7 @@
 import subprocess, os, json
 D = os.path.dirname(os.path.abspath(__file__))
 G = {'g6': ('gal.mp4', 'huesaturation=colors=r+y:saturation=-0.85:strength=60,colorbalance=rs=-.04:bs=.05:rm=-.03:bm=.04', 900, 900),
+     'p9f': ('jet.mp4', 'huesaturation=colors=r+y:saturation=-0.6:strength=40,colorbalance=bs=.03', 1080, 1080),
      'p9': ('jet.mp4', 'crop=1440:502:0:540,huesaturation=colors=r+y:saturation=-0.6:strength=40,colorbalance=bs=.03', 1032, 360)}
 meta = {}
 for k, (src, vf, w, h) in G.items():

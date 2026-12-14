@@ -48,7 +48,12 @@ function m6frame(t){const S=SA('m6')-.4,E=C('sale')+1.6,CZ=6.6*sio((t-S)/(E-S)),
   const zc=Math.min(CZ+2.5,11.4),zr=zc-CZ,s=F/zr,g=$('#cpl6');g.setAttribute('transform',`translate(${VX} ${(VY+F/zr).toFixed(2)}) scale(${s.toFixed(3)})`);
   const ph=zc*1.25,an=Math.sin(ph*Math.PI*2)*12,bn=Math.sin(ph*Math.PI*2+.6)*8;
   [['.lg6a',an,-.19,-.5],['.lg6b',-an,-.12,-.5],['.lg6c',bn,.14,-.84],['.lg6d',-bn,.255,-.84]].forEach(([q,ang,x,y])=>{const e=g.querySelector(q);if(e)e.setAttribute('transform',`rotate(${ang.toFixed(2)} ${x} ${y})`)})}
-function frameM(t){fxF(t);if(window.GVF)GVF(t);
+// car speed -> --sp (trails, beams, tail glow); jumps from seeking read as standing still
+let CSP={t:-9,x:0,y:0,v:0};
+function carSpeed(t){const c=document.getElementById('car0');if(!c||!window.gsap)return;const x=+gsap.getProperty(c,'x')||0,y=+gsap.getProperty(c,'y')||0,dt=t-CSP.t;
+  let v=0;if(dt>0&&dt<.1){const d=Math.hypot(x-CSP.x,y-CSP.y)/dt;v=d>40000?CSP.v:Math.min(1,Math.max(0,(d-150)/1600))}
+  CSP={t,x,y,v:CSP.v+(v-CSP.v)*.5};c.style.setProperty('--sp',CSP.v.toFixed(3))}
+function frameM(t){fxF(t);if(window.GVF)GVF(t);carSpeed(t);
   if(t>SA('m6')-1.6&&t<SA('m7')+1.4)m6frame(t);
   if(!window.MZ3D)return;
   if(t>SA('m2')-1.6&&t<SA('m3')+1.4){drawRib('a',t,0,sio((t-(C('brand#2')-.1))/1.4));placeTag('2','a',t);cutFx(t);

@@ -130,6 +130,13 @@ rep('<svg id="world" xmlns="http://www.w3.org/2000/svg">', '<svg id="world" xmln
 rep('let t=base+(performance.now()-t0)/1000;', 'let t=base+(performance.now()-t0)/1000*1.05;')
 rep('vo.currentTime=v;vo.play()', 'vo.currentTime=v;vo.playbackRate=1.05;vo.play()')
 rep('mu.currentTime=Math.min(T,(mu.duration||75)-.1);mu.play()', 'mu.currentTime=Math.min(T,(mu.duration||75)-.1);mu.playbackRate=1.05;mu.play()')
+# v8: jet footage layer between the world and the text (mz/gv.js p9)
+rep('<div class="dim" id="dim"></div>', '<div class="dim" id="dim"></div><div id="gvL"><img id="gvLa" alt=""><img id="gvLb" alt=""></div>')
+rep('.dim{position:absolute;inset:0;', '#gvL{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#0E1226}#gvL img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 55%}#gvLb{opacity:0}.dim{position:absolute;inset:0;')
+# v8: premium top-down saloon with speed trails (mz/car/car.py)
+exec(open('/home/claude/mz/car/car.py').read().split("if __name__")[0])
+_a = s.index('<symbol id="carT"'); _b = s.index('</symbol>', _a) + 9
+s = s[:_a] + CAR + s[_b:]
 s = re.sub(r'<title>[^<]*</title>', '<title>City Premium for Maisons</title>', s, 1)
 open('/home/claude/mz/mz1.html', 'w').write(s)
 print('ok', len(s))
