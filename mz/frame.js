@@ -25,7 +25,7 @@ function placeTag(id,sim,t){const q=MZ3D.ribbonInfo(sim,t).tag,T0=C('name')-.5,d
 // in 0.14 s, with a small soft glint at the cut point. The ribbon halves then fall naturally (rope sim).
 function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.08||t>tc+.3){e.setAttribute('opacity',0);return}
   const p=MZ3D.ribbonInfo('a',tc-.001).cut,sw=c01((t-(tc-.07))/.07),sw2=1-Math.pow(1-sw,3),out=c01((t-tc)/.14),oe=out*out;
-  e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(-24) scale(${(1+.18*oe).toFixed(3)} ${(1-.75*oe).toFixed(3)})`);
+  e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(72) scale(${(1+.18*oe).toFixed(3)} ${(1-.75*oe).toFixed(3)})`);
   $('#cutMr').setAttribute('width',(260*sw2).toFixed(1));$('#cutS').setAttribute('opacity',(1-oe).toFixed(3));
   const g=c01((t-(tc-.02))/.05)*(1-c01((t-(tc+.03))/.18));$('#cutF').setAttribute('opacity',(.6*g).toFixed(3))}
 // gallery
