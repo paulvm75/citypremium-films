@@ -124,6 +124,8 @@ rep("let DUCK=.55,T=C('city#1')+1.2", "let DUCK=.16,T=0")
 
 # colour and transitions
 rep('<div id="panels"></div>', '<div id="panels"></div><div id="glow"><i></i><i></i><i></i></div>')
+# footage layer for m9 sits between the scene tone and the world, so the ribbon and the car draw over it
+rep('<div id="glow"><i></i><i></i><i></i></div>', '<div id="glow"><i></i><i></i><i></i></div><div id="gvL"><img id="gvLa" alt=""><img id="gvLb" alt=""><video id="gvLv" muted playsinline preload="auto"><source src="gv/v/p9s.webm" type="video/webm"><source src="gv/v/p9s.mp4" type="video/mp4"></video><i id="gvLg"></i></div>')
 rep('#panels{position:absolute;inset:0}', '#glow{position:absolute;inset:0;pointer-events:none;opacity:.22}#glow i{position:absolute;width:80cqmax;height:80cqmax;left:0;top:0;will-change:transform}#glow i:nth-child(1){background:radial-gradient(closest-side,rgba(201,205,216,.9),rgba(201,205,216,0))}#glow i:nth-child(2){background:radial-gradient(closest-side,rgba(140,130,210,.7),rgba(140,130,210,0))}#glow i:nth-child(3){background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0))}#panels{position:absolute;inset:0}')
 rep('<svg id="world" xmlns="http://www.w3.org/2000/svg">', '<svg id="world" xmlns="http://www.w3.org/2000/svg"><defs><filter id="mb" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbB" stdDeviation="0 0"/></filter></defs>')
 # playback 5% faster: page clock, voice and music
@@ -131,10 +133,9 @@ rep('let t=base+(performance.now()-t0)/1000;', 'let t=base+(performance.now()-t0
 rep('vo.currentTime=v;vo.play()', 'vo.currentTime=v;vo.playbackRate=1.05;vo.play()')
 rep('mu.currentTime=Math.min(T,(mu.duration||75)-.1);mu.play()', 'mu.currentTime=Math.min(T,(mu.duration||75)-.1);mu.playbackRate=1.05;mu.play()')
 # v8: jet footage layer between the world and the text (mz/gv.js p9)
-rep('<div class="dim" id="dim"></div>', '<div class="dim" id="dim"></div><div id="gvL"><img id="gvLa" alt=""><img id="gvLb" alt=""><video id="gvLv" muted playsinline preload="auto"><source src="gv/v/p9s.webm" type="video/webm"><source src="gv/v/p9s.mp4" type="video/mp4"></video><i id="gvLg"></i></div>')
 rep('.dim{position:absolute;inset:0;', '#gvL{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#0E1226}#gvL img,#gvL video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 50%}#gvLb{opacity:0}#gvLg{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,18,38,.78) 0%,rgba(14,18,38,.42) 34%,rgba(14,18,38,0) 62%)}.dim{position:absolute;inset:0;')
 # v8: the car leaves before the camera and drives at an even pace (it zipped across with expo.inOut)
-rep("keys.slice(1).forEach((k,i)=>{const t=SA(k)-.15;tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.3,ease:'expo.inOut'", "keys.slice(1).forEach((k,i)=>{const t=(k==='m2'?SA(k)+.2:SA(k)-.15)-.12;tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.5,ease:'power2.inOut'")
+rep("keys.slice(1).forEach((k,i)=>{const t=SA(k)-.15;tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.3,ease:'expo.inOut'", "keys.slice(1).forEach((k,i)=>{const t=(k==='m2'?SA(k)+.2:SA(k)-.15);tl.to('#car0',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5],autoRotate:true,start:FR[keys[i]],end:FR[k]},duration:1.5,ease:'power2.inOut'")
 # scene moves: gentler ease over 1.5 s (peak speed about half of the old 1.3 s expo), so the car stays in frame
 rep("duration:(o.d||1.3)*.5,ease:'power2.in'},{v:0,duration:(o.d||1.3)*.5", "duration:(o.d||1.5)*.5,ease:'power2.in'},{v:0,duration:(o.d||1.5)*.5")
 rep("const d=o.d||1.3,z=o.z||1,", "const d=o.d||1.5,z=o.z||1,")

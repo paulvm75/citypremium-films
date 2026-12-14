@@ -298,7 +298,7 @@ function simRibbon(o) {
 }
 // after the cut: no free fall across the frame. The tension releases and each half springs back along the taut line
 // toward its post (ease-out), with a small ripple that runs from the cut end and dies away. The tag rides its half.
-const RET = 1.25;
+const RET = 1.6;
 function arcPt(Pc, S, a) {
   const n = S.length; if (a <= 0) { const dx = Pc[2] - Pc[0], dy = Pc[3] - Pc[1], d = Math.hypot(dx, dy) || 1; return [Pc[0] + dx / d * a, Pc[1] + dy / d * a, dx / d, dy / d] }
   if (a >= S[n - 1]) { const k = (n - 1) * 2, dx = Pc[k] - Pc[k - 2], dy = Pc[k + 1] - Pc[k - 1], d = Math.hypot(dx, dy) || 1; return [Pc[k] + dx / d * (a - S[n - 1]), Pc[k + 1] + dy / d * (a - S[n - 1]), dx / d, dy / d] }
@@ -308,11 +308,11 @@ function arcPt(Pc, S, a) {
 }
 function retracted(sm, t) {
   if (!sm.Pc) { const r = rawAt(sm, sm.o.tc - 1e-4); sm.Pc = r.P; const S = [0]; for (let i = 1; i < sm.N; i++) S.push(S[i - 1] + Math.hypot(r.P[i * 2] - r.P[i * 2 - 2], r.P[i * 2 + 1] - r.P[i * 2 - 1])); sm.S = S }
-  const Pc = sm.Pc, S = sm.S, N = sm.N, ci = sm.ci, tau = t - sm.o.tc, u = Math.min(1, tau / RET), E = 1 - Math.pow(1 - u, 3);
+  const Pc = sm.Pc, S = sm.S, N = sm.N, ci = sm.ci, tau = t - sm.o.tc, u = Math.min(1, tau / RET), E = 1 - Math.pow(1 - u, 4);
   const dL = E * (S[ci] + 60), dR = E * (S[N - 1] - S[ci + 1] + 60), P = new Float32Array(N * 2);
   for (let i = 0; i < N; i++) { const left = i <= ci, a = left ? S[i] - dL : S[i] + dR, q = arcPt(Pc, S, a);
     const fromEnd = left ? S[ci] - S[i] : S[i] - S[ci + 1], g = Math.exp(-fromEnd / 260);
-    const w = 16 * g * Math.exp(-3.2 * tau) * Math.sin(15 * tau - fromEnd / 70);
+    const w = 10 * g * Math.exp(-3 * tau) * Math.sin(12 * tau - fromEnd / 80);
     P[i * 2] = q[0] - q[3] * w; P[i * 2 + 1] = q[1] + q[2] * w }
   const ta = arcPt(Pc, S, S[sm.ti] + dR), sw = -.42 * (1 - Math.exp(-14 * tau)) * Math.exp(-2.4 * tau) + .1 * Math.exp(-2 * tau) * Math.sin(8 * tau);
   return { P, tag: [ta[0], ta[1], sw] };
@@ -353,14 +353,28 @@ function fillStrip(st, P, i0, i1, N, t, sm) {
     st.pos[k] += Tx * c; st.pos[k + 1] += Ty * c; st.pos[k + 3] -= Tx * c; st.pos[k + 4] -= Ty * c }
   st.g.setDrawRange(0, (M - 1) * 6); st.g.attributes.position.needsUpdate = true; st.g.attributes.uv.needsUpdate = true; st.g.computeVertexNormals(); st.m.visible = true;
 }
+function halfPts(P, i0, i1, N, t, sm) {
+  const n = i1 - i0, M = n * SUB + 1, pts = [], o = sm.o, tcut = t - o.tc;
+  const gx = i => P[Math.max(i0, Math.min(i1, i)) * 2], gy = i => P[Math.max(i0, Math.min(i1, i)) * 2 + 1];
+  for (let j = 0; j < M; j++) { const q = j / SUB, i = i0 + Math.floor(q), u = q - Math.floor(q);
+    pts.push({ x: cr(gx(i - 1), gx(i), gx(i + 1), gx(i + 2), u), y: -cr(gy(i - 1), gy(i), gy(i + 1), gy(i + 2), u), z: 0, u: (i0 + q) / (N - 1), w: RW, bulge: 0 }) }
+  let arc = i0 > 0 ? i0 * 34 : 0;
+  for (let j = 0; j < M; j++) { if (j) arc += Math.hypot(pts[j].x - pts[j - 1].x, pts[j].y - pts[j - 1].y);
+    const f = i0 === 0 ? (j / (M - 1)) : (1 - j / (M - 1));
+    pts[j].ph = -(.5 + .2 * Math.sin(arc / 300 - 1.25 * t) + .07 * Math.sin(arc / 95 + .8 * t) + .3 * f * f * Math.exp(-tcut * 2.4) * Math.sin(tcut * 5.5 + f * 2.4)) } // negated: fillBand's normal points the other way
+  return pts;
+}
 function renderRibbon(st) {
   const sm = RB.sims[st.id]; if (!sm) return;
   RB.mat.uniforms.red.value = st.red || 0; RB.mat.uniforms.pur.value = st.pur || 0;
   RB.bstrips.forEach(b => b.m.visible = false);
   const { P } = simAt(st.id, st.t), N = sm.N, cutNow = sm.o.tc > 0 && st.t >= sm.o.tc;
-  if (cutNow) { fillStrip(RB.strips[0], P, 0, sm.ci, N, st.t, sm); fillStrip(RB.strips[1], P, sm.ci + 1, N - 1, N, st.t, sm) }
+  if (cutNow) { // the halves as 3-column bands with a swallowtail notch at the cut end
+    RB.strips.forEach(x => x.m.visible = false);
+    fillBand(RB.bstrips[0], halfPts(P, 0, sm.ci, N, st.t, sm), 15); fillBand(RB.bstrips[1], halfPts(P, sm.ci + 1, N - 1, N, st.t, sm), 15) }
   else { fillStrip(RB.strips[0], P, 0, N - 1, N, st.t, sm); RB.strips[1].m.visible = false }
   RB.R.render(RB.S, RB.CAM);
+  if (cutNow) RB.bstrips.forEach(b => b.m.visible = false);
 }
 // ------------------------------------------------------------------ the closing bow: a band slides in spinning, then ties itself
 function crPath(cp, M) {

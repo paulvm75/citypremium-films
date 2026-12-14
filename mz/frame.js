@@ -27,7 +27,7 @@ function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.14||t>tc+.6){e.setAttribu
   e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
   $('#cutS').setAttribute('transform','rotate(28)');$('#cutS').setAttribute('opacity',(1-out).toFixed(3));
   ['#cutL','#cutG'].forEach(id=>$(id).setAttribute('stroke-dashoffset',(1-dr).toFixed(4)));
-  const b=c01((t-(tc-.03))/.08),bf=1-c01((t-(tc+.05))/.5);$('#cutF').setAttribute('opacity',(.55*b*bf).toFixed(3));
+  const b=c01((t-(tc-.03))/.08),bf=1-c01((t-(tc+.05))/.32);$('#cutF').setAttribute('opacity',(.55*b*bf).toFixed(3));
   const r=(60+90*sio((t-(tc-.03))/.5)).toFixed(1);$('#cutF').setAttribute('rx',r);$('#cutF').setAttribute('ry',(r*.8).toFixed(1))}
 // gallery
 function m6frame(t){const S=SA('m6')-.4,E=C('sale')+1.6,CZ=6.6*sio((t-S)/(E-S)),F=G6.F,VX=G6.VX,VY=G6.VY,YC=G6.YC;
