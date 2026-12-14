@@ -21,7 +21,7 @@ add('flick',C('look')-.25,.24);TQ().forEach(t=>add('click',t,.07));
 // m8 travel
 ['flights','jets','suite'].forEach(w=>add('flick',C(w)-.4,.2));
 // m9 departure
-add('click',C('chauffeur#2')+.1,.1);add('car',C('drives')-.65,.26);add('click',C('back')-.1,.12);add('jet',C('plane')-.15,.32);add('flick',C('remember#1')-.35,.14);add('satin',C('remember#2')-.55,.24);add('satin',C('brand#3')-.45,.2);add('click',C('brand#3')-.06,.16);
+add('click',C('chauffeur#2')+.1,.1);add('click',C('back')-.1,.12);add('jet',C('plane')-.15,.32);add('flick',C('remember#1')-.35,.14);add('satin',C('remember#2')-.55,.24);add('satin',C('brand#3')-.45,.2);add('click',C('brand#3')-.06,.16);
 // m10, the one shimmer
 add('shim',C('2010')-.35,.16);
 add('logo',C('city#1')-.3,.3);add('pop',C('book')-.25,.2);add('click',C('book')+1.15,.24);

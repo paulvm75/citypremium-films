@@ -273,9 +273,9 @@ m8 = f'''<!-- m8 travel -->
 # ------------------------------------------------------------------ m9 Friday: same chauffeur, car to plane, plane away, the ribbon and your brand
 m9 = f'''<!-- m9 departure -->
   <g class="st" data-st="m9">
-    <g id="fr9" filter="url(#ds)">{badge('9', 500, 200, 80)}
-      <text id="nm9" x="500" y="368" text-anchor="middle" font-size="42" font-weight="600" letter-spacing="-.8" fill="#F4F2ED">The same chauffeur</text>
-      <g id="ap9"><rect x="70" y="420" width="860" height="300" rx="28" fill="#141726" stroke="rgba(201,205,216,.18)" stroke-width="2"/>
+    <g id="fr9" filter="url(#ds)"><g style="display:none">{badge('9', 500, 200, 80)}</g>
+      <text id="nm9" style="display:none" x="500" y="368" text-anchor="middle" font-size="42" font-weight="600" letter-spacing="-.8" fill="#F4F2ED">The same chauffeur</text>
+      <g id="ap9" style="display:none"><rect x="70" y="420" width="860" height="300" rx="28" fill="#141726" stroke="rgba(201,205,216,.18)" stroke-width="2"/>
         <rect x="70" y="600" width="860" height="96" fill="#1B1F33"/>
         <path d="M70 648 H930" stroke="rgba(244,242,237,.35)" stroke-width="3" stroke-dasharray="30 26"/>
         {''.join(f'<circle cx="{x}" cy="604" r="3.5" fill="#F4F2ED" opacity=".75"/><circle cx="{x}" cy="692" r="3.5" fill="#F4F2ED" opacity=".75"/>' for x in range(100, 930, 60))}

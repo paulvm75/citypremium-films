@@ -96,7 +96,6 @@
    tl.to('#cr9',{opacity:.0,duration:.5},C('remember#1')-.4);
    tl.set('.dc9',{opacity:0},0);tl.fromTo('.dc9',{opacity:0,y:40,scale:.85,transformOrigin:'50% 50%'},{opacity:1,y:0,scale:1,stagger:.07,duration:.55,ease:'back.out(1.8)',immediateRender:false},C('remember#1')-.35);
    tl.set('#dyp9',{attr:{'stroke-dashoffset':0}},0);tl.set('.dyb9,#dyp9',{opacity:0},0);tl.to('.dyb9,#dyp9',{opacity:1,duration:.4},C('remember#1')-.35);
-   {const E0=C('drives')-.35;tl.to('#ap9',{opacity:0,duration:.04},E0);tl.to('#bd9,#nm9',{opacity:0,y:-16,duration:.6,ease:'power2.in'},E0+.1)}
    tl.to('#fr9',{opacity:0,y:-40,scale:.96,svgOrigin:'500 400',duration:.75,ease:'power2.inOut'},C('remember#2')-1.45);
    tl.set('#rg9',{opacity:1},C('remember#2')-.8)}
   // M10 since 2010: a quiet line to today
