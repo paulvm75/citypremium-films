@@ -21,14 +21,13 @@ function placeTag(id,sim,t){const q=MZ3D.ribbonInfo(sim,t).tag,T0=C('name')-.5,d
   g.style.opacity=(c01(d/.2)*(1-c01((t-(TC2()+.7))/.3))).toFixed(3);$('#tgs'+id).setAttribute('y2',(cord+20*c01((d-.12)/.3)).toFixed(1));
   $('#tgc'+id).setAttribute('transform',`translate(0 ${(cord-66).toFixed(1)}) translate(0 66) scale(${sc.toFixed(4)}) translate(0 -66)`);$('#tgc'+id).style.opacity=c01((d-.12)/.3).toFixed(3);
   const a=-q[2]*180/Math.PI+sw;g.setAttribute('transform',`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${a.toFixed(2)})`)}
-// the cut: a hairline of light slices diagonally through the band (0.12 s), a soft bloom opens at the cut point and fades
-function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.14||t>tc+.6){e.setAttribute('opacity',0);return}
-  const p=MZ3D.ribbonInfo('a',tc-.001).cut,dr=sio((t-(tc-.12))/.12),out=c01((t-(tc+.01))/.16);
-  e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
-  $('#cutS').setAttribute('transform','rotate(28)');$('#cutS').setAttribute('opacity',(1-out).toFixed(3));
-  ['#cutL','#cutG'].forEach(id=>$(id).setAttribute('stroke-dashoffset',(1-dr).toFixed(4)));
-  const b=c01((t-(tc-.03))/.08),bf=1-c01((t-(tc+.05))/.32);$('#cutF').setAttribute('opacity',(.55*b*bf).toFixed(3));
-  const r=(60+90*sio((t-(tc-.03))/.5)).toFixed(1);$('#cutF').setAttribute('rx',r);$('#cutF').setAttribute('ry',(r*.8).toFixed(1))}
+// the cut: a quick crescent slash, like a blade swipe in a game. It sweeps through in 0.07 s, then thins and fades
+// in 0.14 s, with a small soft glint at the cut point. The ribbon halves then fall naturally (rope sim).
+function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.08||t>tc+.3){e.setAttribute('opacity',0);return}
+  const p=MZ3D.ribbonInfo('a',tc-.001).cut,sw=c01((t-(tc-.07))/.07),sw2=1-Math.pow(1-sw,3),out=c01((t-tc)/.14),oe=out*out;
+  e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(-24) scale(${(1+.18*oe).toFixed(3)} ${(1-.75*oe).toFixed(3)})`);
+  $('#cutMr').setAttribute('width',(260*sw2).toFixed(1));$('#cutS').setAttribute('opacity',(1-oe).toFixed(3));
+  const g=c01((t-(tc-.02))/.05)*(1-c01((t-(tc+.03))/.18));$('#cutF').setAttribute('opacity',(.6*g).toFixed(3))}
 // gallery
 function m6frame(t){const S=SA('m6')-.4,E=C('sale')+1.6,CZ=6.6*sio((t-S)/(E-S)),F=G6.F,VX=G6.VX,VY=G6.VY,YC=G6.YC;
   const P=(X,Y,Z)=>{const z=Math.max(.05,Z-CZ);return [VX+F*X/z,VY+F*Y/z]},pt=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);

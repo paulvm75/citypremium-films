@@ -19,9 +19,9 @@
   go('m7',SA('m7')-.15,{z:1.14,py:550});
   tl.to(cam,{z:1.2,duration:10,ease:'sine.inOut'},SA('m7')+1);
   go('m8',SA('m8')-.15,{z:1.12,py:360});
-  foc('m8',500,560,1.14,C('jets')-.45,.8);foc('m8',500,790,1.14,C('suite')-.45,.8);foc('m8',500,560,.98,C('between')-.5,1);
+  foc('m8',500,560,1.14,Math.max(C('jets')-.45,SA('m8')-.15+1.52),.8);foc('m8',500,790,1.14,C('suite')-.45,.8);foc('m8',500,560,.98,C('between')-.5,1);
   go('m9',SA('m9')-.15,{z:1.0,py:430});
-  foc('m9',540,540,1.12,C('chauffeur#2')-.5,1.4);foc('m9',500,560,1.0,C('remember#1')-.5,1);foc('m9',500,385,1.02,C('remember#2')-.7,1.1);
+  foc('m9',540,540,1.12,Math.max(C('chauffeur#2')-.5,SA('m9')-.15+1.52),1.4);foc('m9',500,560,1.0,C('remember#1')-.5,1);foc('m9',500,385,1.02,C('remember#2')-.7,1.1);
   {const TT=C('brand#3')-.48,zA=portrait?1.07:1.12,zB=portrait?1.04:1.08;tl.to(MB,{keyframes:[{v:.35,duration:.12,ease:'power2.in'},{v:0,duration:.4,ease:'power2.out'}]},TT+.28);tl.to(cam,{keyframes:[{z:zA,duration:.22,ease:'power2.out'},{z:zB,duration:1.2,ease:'power3.out'}]},TT+.36)}
   go('m10',SA('m10')-.15,{z:.98});
   tl.to(cam,{z:1.08,duration:4,ease:'sine.inOut'},SA('m10')+.9);
