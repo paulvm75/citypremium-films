@@ -144,3 +144,10 @@ Bundle with esbuild as an IIFE that exposes `window.MZ3D`.
 - Scene tones are all different (`TONE` in gen.py): ivory for a2/a3/a6/a9/a10, violet-indigo a5, near-black a7, deep blue a8 (map), slate a8b, plum a9x, indigo a11. Mint `#7BE0C3` is allowed as a second accent for "fast" (fast track switch, bar ends, minutes).
 - Fast track: thin bars that fill periwinkle to mint, labels brighten and lift as reached; no tick marks (they crowded the labels).
 - The question mark (K8): the glyph's own dot is square in Instrument Sans, so it is clipped off and the round point of light that opens the beat stays as the dot.
+
+## Maisons v7: MAGI-2 inserts (Higgsfield)
+- Two stylised, people-free MAGI-2 clips (`magi_2`, 5 s, 1:1, no audio, 12.5 credits each) replace hand-drawn screens: the gallery corridor in m6 (lights come on at "museum") and the jet takeoff card in m9 (it rotates on "plane"). Sources are in `mz/gv/src/`. `mz/gv/extract.py` grades them (orange removed with `huesaturation` on r+y) and writes `gv/r/<k>` (25 fps, not in git) and `gv/p/<k>` (12.5 fps, for the page).
+- `mz/gv.js` drives both from film time (`GVF(t)` from `frameM`), with two stacked `<image>`s per clip that crossfade neighbouring frames. `rseg.py` awaits `GSEEK()` after `renderAt` so frames are never captured before they load.
+- Retired: the silhouette couple in the gallery, and the jet, shadow and car sprites on the m9 card.
+- `mz/pipe7.sh` does a full render of both formats, the mix, the 1.05x speed-up and compression to `mz/send/CityPremium_maisons_v7_*.mp4`. The published page needs `gv/p/*` uploaded as artifact files next to the page.
+- The page player's entry point is `seek(t)`; `renderAt` exists only on the render page.
