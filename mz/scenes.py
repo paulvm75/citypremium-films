@@ -82,7 +82,7 @@ m2 = f'''<!-- m2 the ribbon -->
     <g mask="url(#fmR)"><foreignObject x="-1100" y="-200" width="2340" height="1600"><canvas xmlns="http://www.w3.org/1999/xhtml" id="rib3d" width="2574" height="1760" style="width:2340px;height:1600px;display:block"></canvas></foreignObject></g>
     <g filter="url(#ds)">{wps}
     {tag('2')}</g>
-    <filter id="cgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><g id="cut2" opacity="0"><ellipse id="cutF" cx="0" cy="0" rx="12" ry="52" fill="#FFFFFF" filter="url(#cgl)" opacity="0"/><line id="cutG" x1="0" y1="-150" x2="0" y2="150" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" filter="url(#cgl)" opacity=".8"/><line id="cutL" x1="0" y1="-150" x2="0" y2="150" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></g>
+    <filter id="cgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><radialGradient id="cutRG"><stop offset="0" stop-color="rgba(255,255,255,.9)"/><stop offset=".25" stop-color="rgba(236,232,255,.45)"/><stop offset=".6" stop-color="rgba(200,190,255,.12)"/><stop offset="1" stop-color="rgba(200,190,255,0)"/></radialGradient><g id="cut2" opacity="0"><ellipse id="cutF" cx="0" cy="0" rx="120" ry="120" fill="url(#cutRG)" opacity="0"/><g id="cutS"><line id="cutG" x1="0" y1="-92" x2="0" y2="92" stroke="#E9E4FF" stroke-width="10" stroke-linecap="round" filter="url(#cgl)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity=".75"/><line id="cutL" x1="0" y1="-92" x2="0" y2="92" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></g></g>
   </g>
 '''
 

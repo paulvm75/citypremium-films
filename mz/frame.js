@@ -18,13 +18,17 @@ function drawRib(id,t,red=0,pur=0){ribSims();const k=id+t.toFixed(4)+red.toFixed
 function placeTag(id,sim,t){const q=MZ3D.ribbonInfo(sim,t).tag,T0=C('name')-.5,d=t-T0,g=$('#tg'+id);
   // the label lowers on its cord, then settles with a soft swing
   const u=c01(d/.55),cord=66*eo(u),k=c01((d-.12)/.6),sc=k<=0?.001:1+(Math.pow(1-k,2)*-.35)+Math.sin(k*Math.PI)*.04,sw=d>0?7*Math.exp(-d*2.2)*Math.sin(d*5.2):0;
-  g.style.opacity=c01(d/.2).toFixed(3);$('#tgs'+id).setAttribute('y2',(cord+20*c01((d-.12)/.3)).toFixed(1));
+  g.style.opacity=(c01(d/.2)*(1-c01((t-(TC2()+.7))/.3))).toFixed(3);$('#tgs'+id).setAttribute('y2',(cord+20*c01((d-.12)/.3)).toFixed(1));
   $('#tgc'+id).setAttribute('transform',`translate(0 ${(cord-66).toFixed(1)}) translate(0 66) scale(${sc.toFixed(4)}) translate(0 -66)`);$('#tgc'+id).style.opacity=c01((d-.12)/.3).toFixed(3);
   const a=-q[2]*180/Math.PI+sw;g.setAttribute('transform',`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${a.toFixed(2)})`)}
-function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.16||t>tc+.2){e.setAttribute('opacity',0);return}
-  const p=MZ3D.ribbonInfo('a',Math.min(t,tc-.02)).cut,d=sio((t-(tc-.12))/.2),op=1-c01((t-(tc+.04))/.14);
-  e.setAttribute('opacity',op.toFixed(3));e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(16)`);
-  const S=110;['#cutL','#cutG'].forEach(id=>{const l=$(id);l.setAttribute('stroke-dasharray',`${S} 900`);l.setAttribute('stroke-dashoffset',(S-d*(300+S)).toFixed(1))});$('#cutF').setAttribute('opacity',(.38*c01((t-(tc-.04))/.04)).toFixed(3))}
+// the cut: a hairline of light slices diagonally through the band (0.12 s), a soft bloom opens at the cut point and fades
+function cutFx(t){const tc=TC2(),e=$('#cut2');if(t<tc-.14||t>tc+.6){e.setAttribute('opacity',0);return}
+  const p=MZ3D.ribbonInfo('a',tc-.001).cut,dr=sio((t-(tc-.12))/.12),out=c01((t-(tc+.01))/.16);
+  e.setAttribute('opacity','1');e.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+  $('#cutS').setAttribute('transform','rotate(28)');$('#cutS').setAttribute('opacity',(1-out).toFixed(3));
+  ['#cutL','#cutG'].forEach(id=>$(id).setAttribute('stroke-dashoffset',(1-dr).toFixed(4)));
+  const b=c01((t-(tc-.03))/.08),bf=1-c01((t-(tc+.05))/.5);$('#cutF').setAttribute('opacity',(.55*b*bf).toFixed(3));
+  const r=(60+90*sio((t-(tc-.03))/.5)).toFixed(1);$('#cutF').setAttribute('rx',r);$('#cutF').setAttribute('ry',(r*.8).toFixed(1))}
 // gallery
 function m6frame(t){const S=SA('m6')-.4,E=C('sale')+1.6,CZ=6.6*sio((t-S)/(E-S)),F=G6.F,VX=G6.VX,VY=G6.VY,YC=G6.YC;
   const P=(X,Y,Z)=>{const z=Math.max(.05,Z-CZ);return [VX+F*X/z,VY+F*Y/z]},pt=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);

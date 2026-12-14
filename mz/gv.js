@@ -4,7 +4,7 @@
 // GSEEK(t) waits until every frame set by the last GVF(t) has loaded, so renders never catch a blank image.
 (function(){
 const RENDER=location.hash.startsWith('#render');
-const SUB=RENDER?'r':'p',FPS=RENDER?25:12.5,N={g6:RENDER?130:65,p9:RENDER?130:65,p9f:RENDER?130:65},CF={p9c:[143,24]};
+const SUB=RENDER?'r':'p',FPS=RENDER?25:12.5,N={g6:RENDER?130:65,p9:RENDER?130:65,p9f:RENDER?130:65},CF={p9c:[143,24],p9s:[424,72]};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const SRC=(k,i)=>`gv/${SUB}/${k}/f${String(i+1).padStart(4,'0')}.jpg`;
 const PEND=[];
@@ -22,12 +22,18 @@ function g6(t){const S=SA('m6')-.6,L=C('museum')-.15,E=C('sale')+1.6,ON=.76,END=
 // as the week is remembered. 9:16 shows it as a feathered full-width 16:9 band, never an upscaled crop.
 // Render page: crossfaded JPEG frames; published page: a <video> kept in sync with film time.
 let LT=-9;
+// clip time for film time t: real speed while it rolls, then it eases into 0.6x slow motion through the rotation
+// (from 0.5 s before "plane" over 0.8 s), so the liftoff and climb linger. Rate and integral are both analytic.
+const JR0=.6,JD=.8;
+function jetRate(t){const u=cl((t-(C('plane')-.5))/JD);return 1-(1-JR0)*u*u*(3-2*u)}
+function jetCT(t){const T1=C('plane')-.5,ct1=2.55-.5;if(t<=T1)return ct1+(t-T1);const u=cl((t-T1)/JD);
+  const ramp=JD*(u-(1-JR0)*(u*u*u-u*u*u*u/2));return ct1+ramp+(t>T1+JD?(t-T1-JD)*JR0:0)}
 function p9(t){const L=document.getElementById('gvL'),F=document.getElementById('film');if(!L||!F)return;
-  const A0=SA('m9')+.2,A1=A0+1.3,X0=C('remember#1')-.45,X1=X0+1.4;
+  const A0=SA('m9')+.2,A1=A0+1.3,X0=C('remember#2')-1.35,X1=C('remember#2')-.3;
   if(t<A0||t>X1){L.style.visibility='hidden';const v=document.getElementById('gvLv');if(v&&!v.paused)v.pause();LT=t;return}
   const fr=F.getBoundingClientRect(),W=fr.width,H=fr.height,port=H>W;
   const r=port?[0,H*.6-W*9/32,W,W*9/16]:[0,0,W,H];
-  const a=sio((t-A0)/(A1-A0)),x=sio((t-X0)/(X1-X0)),ct=cl(t-(C('plane')-2.55),0,5.9);
+  const a=sio((t-A0)/(A1-A0)),x=sio((t-X0)/(X1-X0)),ct=cl(jetCT(t),0,5.85);
   L.style.visibility='visible';L.style.left=r[0]+'px';L.style.top=r[1]+'px';L.style.width=r[2]+'px';L.style.height=r[3]+'px';L.style.borderRadius='0';
   L.style.opacity=(a*(1-.6*x)).toFixed(3);
   // melt: a soft edge sweeps up through the frame; 9:16 keeps feathered top and bottom edges
@@ -37,8 +43,8 @@ function p9(t){const L=document.getElementById('gvL'),F=document.getElementById(
   const sc=1.06-.06*a+.04*x,tf=`scale(${sc.toFixed(4)})`;
   for(const id of ['gvLa','gvLb'])document.getElementById(id).style.display=RENDER?'':'none';{const v=document.getElementById('gvLv');if(v)v.style.display=RENDER?'none':''}
   const g=document.getElementById('gvLg');if(g)g.style.opacity=port?0:1;
-  if(RENDER){for(const id of ['gvLa','gvLb']){const e=document.getElementById(id);e.style.objectPosition='50% 50%';e.style.transform=tf}show('p9c',ct,'gvLa','gvLb')}
-  else{const v=document.getElementById('gvLv');if(!v)return;v.style.transform=tf;v.playbackRate=1.05;
+  if(RENDER){for(const id of ['gvLa','gvLb']){const e=document.getElementById(id);e.style.objectPosition='50% 50%';e.style.transform=tf}show('p9s',ct,'gvLa','gvLb')}
+  else{const v=document.getElementById('gvLv');if(!v)return;v.style.transform=tf;v.playbackRate=1.05*jetRate(t);
     const playing=t>LT&&t-LT<.25;LT=t;
     if(Math.abs(v.currentTime-ct)>(playing?.2:.04))try{v.currentTime=ct}catch(e){}
     if(playing&&v.paused)v.play().catch(()=>{});if(!playing&&!v.paused)v.pause()}}

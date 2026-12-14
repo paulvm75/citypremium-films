@@ -296,8 +296,34 @@ function simRibbon(o) {
   }
   RB.sims[o.id] = { o, N, ci, ti, fr: out, tag, hz: HZ / every };
 }
+// after the cut: no free fall across the frame. The tension releases and each half springs back along the taut line
+// toward its post (ease-out), with a small ripple that runs from the cut end and dies away. The tag rides its half.
+const RET = 1.25;
+function arcPt(Pc, S, a) {
+  const n = S.length; if (a <= 0) { const dx = Pc[2] - Pc[0], dy = Pc[3] - Pc[1], d = Math.hypot(dx, dy) || 1; return [Pc[0] + dx / d * a, Pc[1] + dy / d * a, dx / d, dy / d] }
+  if (a >= S[n - 1]) { const k = (n - 1) * 2, dx = Pc[k] - Pc[k - 2], dy = Pc[k + 1] - Pc[k - 1], d = Math.hypot(dx, dy) || 1; return [Pc[k] + dx / d * (a - S[n - 1]), Pc[k + 1] + dy / d * (a - S[n - 1]), dx / d, dy / d] }
+  let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] < a) lo = m; else hi = m }
+  const u = (a - S[lo]) / (S[hi] - S[lo] || 1), dx = Pc[hi * 2] - Pc[lo * 2], dy = Pc[hi * 2 + 1] - Pc[lo * 2 + 1], d = Math.hypot(dx, dy) || 1;
+  return [Pc[lo * 2] + dx * u, Pc[lo * 2 + 1] + dy * u, dx / d, dy / d];
+}
+function retracted(sm, t) {
+  if (!sm.Pc) { const r = rawAt(sm, sm.o.tc - 1e-4); sm.Pc = r.P; const S = [0]; for (let i = 1; i < sm.N; i++) S.push(S[i - 1] + Math.hypot(r.P[i * 2] - r.P[i * 2 - 2], r.P[i * 2 + 1] - r.P[i * 2 - 1])); sm.S = S }
+  const Pc = sm.Pc, S = sm.S, N = sm.N, ci = sm.ci, tau = t - sm.o.tc, u = Math.min(1, tau / RET), E = 1 - Math.pow(1 - u, 3);
+  const dL = E * (S[ci] + 60), dR = E * (S[N - 1] - S[ci + 1] + 60), P = new Float32Array(N * 2);
+  for (let i = 0; i < N; i++) { const left = i <= ci, a = left ? S[i] - dL : S[i] + dR, q = arcPt(Pc, S, a);
+    const fromEnd = left ? S[ci] - S[i] : S[i] - S[ci + 1], g = Math.exp(-fromEnd / 260);
+    const w = 16 * g * Math.exp(-3.2 * tau) * Math.sin(15 * tau - fromEnd / 70);
+    P[i * 2] = q[0] - q[3] * w; P[i * 2 + 1] = q[1] + q[2] * w }
+  const ta = arcPt(Pc, S, S[sm.ti] + dR), sw = -.42 * (1 - Math.exp(-14 * tau)) * Math.exp(-2.4 * tau) + .1 * Math.exp(-2 * tau) * Math.sin(8 * tau);
+  return { P, tag: [ta[0], ta[1], sw] };
+}
 function simAt(id, t) {
-  const sm = RB.sims[id], k = Math.max(0, Math.min(sm.fr.length - 1.001, (t - sm.o.t0) * sm.hz)), i0 = Math.floor(k), a = k - i0, A = sm.fr[i0], B = sm.fr[i0 + 1] || A;
+  const sm = RB.sims[id];
+  if (sm.o.tc > 0 && t >= sm.o.tc) return retracted(sm, t);
+  return rawAt(sm, t);
+}
+function rawAt(sm, t) {
+  const k = Math.max(0, Math.min(sm.fr.length - 1.001, (t - sm.o.t0) * sm.hz)), i0 = Math.floor(k), a = k - i0, A = sm.fr[i0], B = sm.fr[i0 + 1] || A;
   const P = new Float32Array(A.length); for (let i = 0; i < A.length; i++) P[i] = A[i] + (B[i] - A[i]) * a;
   const ta = sm.tag[i0], tb = sm.tag[i0 + 1] || ta;
   return { P, tag: [ta[0] + (tb[0] - ta[0]) * a, ta[1] + (tb[1] - ta[1]) * a, ta[2] + (tb[2] - ta[2]) * a] };
@@ -315,13 +341,16 @@ function fillStrip(st, P, i0, i1, N, t, sm) {
     const Tx = tx / tl, Ty = ty / tl; if (j) arc += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
     // in-plane normal, tilted about the tangent so the satin catches the light
     let ph = .5 + .2 * Math.sin(arc / 300 - 1.25 * t) + .07 * Math.sin(arc / 95 + .8 * t);
-    if (tcut > 0) { const f = i0 === 0 ? (j / (M - 1)) : (1 - j / (M - 1)); ph += .7 * f * f * Math.exp(-tcut * .9) * Math.sin(tcut * 4.2 + f * 2.4) }
+    if (tcut > 0) { const f = i0 === 0 ? (j / (M - 1)) : (1 - j / (M - 1)); ph += .35 * f * f * Math.exp(-tcut * 2.2) * Math.sin(tcut * 6 + f * 2.4) }
     const nx = -Ty, ny = Tx, c = Math.cos(ph), sn = Math.sin(ph), hw = RW / 2;
     const wx = nx * c * hw, wy = ny * c * hw, wz = sn * hw, X = pts[j][0], Y = -pts[j][1], k = j * 6;
     // station y is down, world y is up
     st.pos[k] = X + wx; st.pos[k + 1] = Y - wy; st.pos[k + 2] = wz; st.pos[k + 3] = X - wx; st.pos[k + 4] = Y + wy; st.pos[k + 5] = -wz;
     st.uv[j * 4] = pts[j][2]; st.uv[j * 4 + 1] = 0; st.uv[j * 4 + 2] = pts[j][2]; st.uv[j * 4 + 3] = 1;
   }
+  if (tcut >= 0 && i1 - i0 < N - 1) { // slanted cut face: one edge runs ahead, the other falls back, both halves match
+    const j = i0 === 0 ? M - 1 : 0, k = j * 6, a = pts[Math.max(0, j - 1)], b = pts[Math.min(M - 1, j + 1)], tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, Tx = (b[0] - a[0]) / tl, Ty = -(b[1] - a[1]) / tl, c = RW * .34;
+    st.pos[k] += Tx * c; st.pos[k + 1] += Ty * c; st.pos[k + 3] -= Tx * c; st.pos[k + 4] -= Ty * c }
   st.g.setDrawRange(0, (M - 1) * 6); st.g.attributes.position.needsUpdate = true; st.g.attributes.uv.needsUpdate = true; st.g.computeVertexNormals(); st.m.visible = true;
 }
 function renderRibbon(st) {
